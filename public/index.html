@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anorev Trading Platform</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body{background:#0a0e1a;color:#e2e8f0;font-family:system-ui,sans-serif}
+.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:20px}
+.input{background:#0a0e1a;border:1px solid #1f2937;border-radius:8px;padding:10px 14px;color:#fff;width:100%;outline:none}
+.input:focus{border-color:#3b82f6}
+.btn{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:600;transition:.2s}
+.btn:hover{background:#1d4ed8}
+.btn-green{background:#22c55e}.btn-green:hover{background:#16a34a}
+.btn-red{background:#ef4444}.btn-red:hover{background:#dc2626}
+.hidden{display:none}
+.nav a{color:#64748b;text-decoration:none;padding:8px 16px;border-radius:8px;transition:.2s}
+.nav a:hover,.nav a.active{background:#1f2937;color:#fff}
+</style>
+</head>
+<body>
+<div class="max-w-5xl mx-auto px-4 py-6">
+
+<!-- HEADER -->
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white font-bold">A</div>
+<span class="text-white font-bold text-xl">Anorev</span>
+</div>
+<div id="auth-buttons" class="flex gap-3">
+<button onclick="showLogin()" class="btn">Accedi</button>
+<button onclick="showRegister()" class="btn btn-green">Registrati</button>
+</div>
+<div id="user-menu" class="hidden items-center gap-4">
+<span id="user-email" class="text-sm text-gray-400"></span>
+<button onclick="logout()" class="btn btn-red text-sm py-2 px-4">Esci</button>
+</div>
+</div>
+
+<!-- AUTH FORMS -->
+<div id="login-form" class="hidden max-w-md mx-auto card">
+<h2 class="text-xl font-bold mb-4">Accedi</h2>
+<input id="login-email" class="input mb-3" placeholder="Email" type="email">
+<input id="login-pass" class="input mb-4" placeholder="Password" type="password">
+<button onclick="login()" class="btn w-full">Accedi</button>
+<p class="text-gray-500 text-sm mt-3 text-center">Non hai un account? <a href="#" onclick="showRegister()" class="text-blue-400">Registrati</a></p>
+</div>
+
+<div id="register-form" class="hidden max-w-md mx-auto card">
+<h2 class="text-xl font-bold mb-4">Registrati</h2>
+<input id="reg-email" class="input mb-3" placeholder="Email" type="email">
+<input id="reg-username" class="input mb-3" placeholder="Username (opzionale)">
+<input id="reg-pass" class="input mb-4" placeholder="Password (min 6 caratteri)" type="password">
+<button onclick="register()" class="btn btn-green w-full">Registrati</button>
+<p class="text-gray-500 text-sm mt-3 text-center">Hai già un account? <a href="#" onclick="showLogin()" class="text-blue-400">Accedi</a></p>
+</div>
+
+<!-- DASHBOARD (protetta) -->
+<div id="dashboard" class="hidden">
+
+<div class="nav flex gap-2 mb-6 flex-wrap">
+<a href="#" onclick="showPage('overview')" class="active" id="nav-overview">📊 Panoramica</a>
+<a href="#" onclick="showPage('keys')" id="nav-keys">🔑 API Keys</a>
+<a href="#" onclick="showPage('trades')" id="nav-trades">📋 Storico</a>
+</div>
+
+<div id="page-overview">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+<div class="card"><div class="text-gray-400 text-sm">Saldo</div><div id="d-balance" class="text-2xl font-bold mt-1">$0.00</div></div>
+<div class="card"><div class="text-gray-400 text-sm">Profitto Totale</div><div id="d-pnl" class="text-2xl font-bold mt-1 text-green-400">$0.00</div></div>
+<div class="card"><div class="text-gray-400 text-sm">Commissioni Pagate</div><div id="d-fees" class="text-2xl font-bold mt-1">$0.00</div></div>
+</div>
+
+<div class="card mb-4">
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold">Posizioni Aperte</h3>
+<span id="fee-badge" class="text-xs bg-blue-900 text-blue-300 px-3 py-1 rounded-full"></span>
+</div>
+<div id="open-trades" class="text-gray-400 text-sm">Nessuna posizione aperta</div>
+</div>
+
+<div class="card">
+<h3 class="font-bold mb-3">Ultime Operazioni</h3>
+<div id="closed-trades" class="text-gray-400 text-sm">Nessuna operazione</div>
+</div>
+</div>
+
+<div id="page-keys" class="hidden">
+<div class="card max-w-lg">
+<h3 class="font-bold mb-4">Collega il tuo Exchange</h3>
+<p class="text-gray-400 text-sm mb-4">Inserisci le tue API Key Bybit (permessi: lettura + trading).<br>Le tue chiavi sono crittografate e mai condivise.</p>
+<input id="api-key-input" class="input mb-3" placeholder="API Key Bybit">
+<input id="api-secret-input" class="input mb-3" placeholder="API Secret Bybit" type="password">
+<button onclick="saveKeys()" class="btn w-full">Collega API</button>
+<div id="api-status" class="mt-3 text-sm"></div>
+</div>
+</div>
+
+<div id="page-trades" class="hidden">
+<div class="card">
+<h3 class="font-bold mb-3">Storico Completo</h3>
+<div id="all-trades" class="text-gray-400 text-sm">Caricamento...</div>
+</div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+const API = '/api';
+let token = localStorage.getItem('token');
+
+function api(path, data, method='POST') {
+  return fetch(API+path, {
+    method,
+    headers: {'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})},
+    body: data?JSON.stringify(data):undefined
+  }).then(r=>r.json());
+}
+
+function showLogin() { hideAll(); document.getElementById('login-form').classList.remove('hidden'); }
+function showRegister() { hideAll(); document.getElementById('register-form').classList.remove('hidden'); }
+function hideAll() {
+  document.getElementById('login-form').classList.add('hidden');
+  document.getElementById('register-form').classList.add('hidden');
+  document.getElementById('dashboard').classList.add('hidden');
+}
+
+async function login() {
+  const r = await api('/login', {email: document.getElementById('login-email').value, password: document.getElementById('login-pass').value});
+  if(r.token) { token=r.token; localStorage.setItem('token',r.token); loadDashboard(); }
+  else alert(r.error||'Errore login');
+}
+
+async function register() {
+  const r = await api('/register', {email: document.getElementById('reg-email').value, password: document.getElementById('reg-pass').value, username: document.getElementById('reg-username').value});
+  if(r.token) { token=r.token; localStorage.setItem('token',r.token); loadDashboard(); }
+  else alert(r.error||'Errore registrazione');
+}
+
+function logout() { token=null; localStorage.removeItem('token'); document.getElementById('user-menu').classList.add('hidden'); document.getElementById('auth-buttons').classList.remove('hidden'); hideAll(); showLogin(); }
+
+function showPage(p) {
+  document.querySelectorAll('[id^=page-]').forEach(el=>el.classList.add('hidden'));
+  document.querySelectorAll('.nav a').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.remove('hidden');
+  document.getElementById('nav-'+p).classList.add('active');
+}
+
+async function saveKeys() {
+  const r = await api('/keys', {api_key: document.getElementById('api-key-input').value, api_secret: document.getElementById('api-secret-input').value});
+  document.getElementById('api-status').innerHTML = r.success?'<span class="text-green-400">✅ API collegate con successo!</span>':'<span class="text-red-400">❌ '+r.error+'</span>';
+  loadDashboard();
+}
+
+async function loadDashboard() {
+  const r = await fetch(API+'/dashboard', {headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
+  
+  document.getElementById('auth-buttons').classList.add('hidden');
+  document.getElementById('user-menu').classList.remove('hidden');
+  document.getElementById('user-email').innerText = 'Utente';
+  
+  document.getElementById('login-form').classList.add('hidden');
+  document.getElementById('register-form').classList.add('hidden');
+  document.getElementById('dashboard').classList.remove('hidden');
+  
+  // Stats
+  document.getElementById('d-balance').innerText = '$'+r.balance.toFixed(2);
+  document.getElementById('d-pnl').innerText = (r.totalPnl>=0?'+':'')+'$'+r.totalPnl.toFixed(2);
+  document.getElementById('d-pnl').className = 'text-2xl font-bold mt-1 '+(r.totalPnl>=0?'text-green-400':'text-red-400');
+  document.getElementById('d-fees').innerText = '$'+r.totalFees.toFixed(2);
+  document.getElementById('fee-badge').innerText = 'Fee: '+r.feePct+'%';
+  
+  // API status
+  document.getElementById('api-status').innerHTML = r.apiConnected?'<span class="text-green-400">✅ API collegate</span>':'<span class="text-yellow-400">⚠️ API non collegate</span>';
+  
+  // Open trades
+  if(r.openTrades.length==0) document.getElementById('open-trades').innerHTML = 'Nessuna posizione aperta';
+  else document.getElementById('open-trades').innerHTML = r.openTrades.map(t=>'<div class="flex justify-between py-2 border-b border-gray-800"><span><b>'+t.symbol+'</b> '+(t.side=='Buy'?'🟢':'🔴')+'</span><span>$'+t.entry.toFixed(2)+'</span></div>').join('');
+  
+  // Closed trades
+  if(r.closedTrades.length==0) document.getElementById('closed-trades').innerHTML = 'Nessuna operazione';
+  else document.getElementById('closed-trades').innerHTML = r.closedTrades.map(t=>'<div class="flex justify-between py-2 border-b border-gray-800"><span>'+t.symbol+' '+(t.side=='Buy'?'🟢':'🔴')+'</span><span class="'+(t.pnl>=0?'text-green-400':'text-red-400')+'">'+(t.pnl>=0?'+':'')+'$'+t.pnl.toFixed(2)+'</span></div>').join('');
+}
+
+// Auto login se token presente
+if(token) loadDashboard();
+</script>
+</body>
+</html>
