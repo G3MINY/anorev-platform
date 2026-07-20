@@ -3,190 +3,262 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anorev Trading Platform</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<title>Anorev — Trading Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{background:#0a0e1a;color:#e2e8f0;font-family:system-ui,sans-serif}
-.card{background:#111827;border:1px solid #1f2937;border-radius:12px;padding:20px}
-.input{background:#0a0e1a;border:1px solid #1f2937;border-radius:8px;padding:10px 14px;color:#fff;width:100%;outline:none}
-.input:focus{border-color:#3b82f6}
-.btn{background:#2563eb;color:#fff;border:none;border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:600;transition:.2s}
-.btn:hover{background:#1d4ed8}
-.btn-green{background:#22c55e}.btn-green:hover{background:#16a34a}
-.btn-red{background:#ef4444}.btn-red:hover{background:#dc2626}
-.hidden{display:none}
-.nav a{color:#64748b;text-decoration:none;padding:8px 16px;border-radius:8px;transition:.2s}
-.nav a:hover,.nav a.active{background:#1f2937;color:#fff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0e1a;color:#e2e8f0;font-family:'Inter',sans-serif;min-height:100vh}
+.glass{background:rgba(255,255,255,0.03);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.06)}
+.card{background:#111827;border:1px solid #1f2937;border-radius:16px;padding:24px;transition:all .2s}
+.card:hover{border-color:#374151}
+.input{background:#0a0e1a;border:1px solid #1f2937;border-radius:10px;padding:12px 16px;color:#fff;width:100%;outline:none;font-size:14px;transition:all .2s}
+.input:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.15)}
+.btn{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;border:none;border-radius:10px;padding:12px 24px;cursor:pointer;font-weight:600;transition:all .2s;font-size:14px}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgba(37,99,235,0.3)}
+.btn-green{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.btn-green:hover{box-shadow:0 8px 25px rgba(34,197,94,0.3)}
+.btn-red{background:linear-gradient(135deg,#ef4444,#dc2626)}
+.btn-ghost{background:transparent;border:1px solid #1f2937;color:#e2e8f0;padding:10px 20px;border-radius:10px;cursor:pointer;font-weight:500;transition:all .2s}
+.btn-ghost:hover{border-color:#374151;background:rgba(255,255,255,0.03)}
+.hidden{display:none!important}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.stat-label{color:#64748b;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px}
+.stat-value{font-size:28px;font-weight:700;margin-top:4px}
+.stat-change{font-size:13px;font-weight:500;margin-top:2px}
+.tab{color:#64748b;cursor:pointer;padding:10px 20px;border-radius:10px;font-weight:500;transition:all .2s;font-size:14px}
+.tab:hover{background:rgba(255,255,255,0.03);color:#e2e8f0}
+.tab.active{background:#1e3a5f;color:#60a5fa}
+.header-btn{color:#94a3b8;font-size:14px;font-weight:500;padding:8px 0;border-bottom:2px solid transparent;transition:all .15s;cursor:pointer}
+.header-btn:hover,.header-btn.active{color:#fff;border-bottom-color:#3b82f6}
+.pulse{width:10px;height:10px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 1.5s infinite;margin-right:6px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.badge-green{background:rgba(34,197,94,0.15);color:#22c55e}
+.badge-red{background:rgba(239,68,68,0.15);color:#ef4444}
+.badge-blue{background:rgba(59,130,246,0.15);color:#60a5fa}
+.toast{position:fixed;bottom:24px;right:24px;padding:16px 24px;border-radius:12px;font-size:14px;font-weight:500;z-index:100;animation:slideIn .3s;max-width:400px}
+.toast-success{background:#14532d;color:#22c55e;border:1px solid #22c55e}
+.toast-error{background:#7f1d1d;color:#ef4444;border:1px solid #ef4444}
+@keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.copy-btn{background:none;border:none;color:#64748b;cursor:pointer;padding:4px 8px;border-radius:6px;font-size:12px;transition:all .2s}
+.copy-btn:hover{background:rgba(255,255,255,0.05);color:#e2e8f0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:12px 8px;color:#64748b;font-weight:500;border-bottom:1px solid #1f2937;font-size:12px;text-transform:uppercase;letter-spacing:0.5px}
+td{padding:12px 8px;border-bottom:1px solid #1f2937}
+tr:hover td{background:rgba(255,255,255,0.02)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#0a0e1a}
+::-webkit-scrollbar-thumb{background:#1f2937;border-radius:3px}
 </style>
 </head>
 <body>
-<div class="max-w-5xl mx-auto px-4 py-6">
 
-<!-- HEADER -->
-<div class="flex items-center justify-between mb-8">
+<!-- NAV -->
+<nav class="glass px-6 py-4 flex items-center justify-between fixed top-0 left-0 right-0 z-50" style="backdrop-filter:blur(12px)">
 <div class="flex items-center gap-3">
-<div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center text-white font-bold">A</div>
-<span class="text-white font-bold text-xl">Anorev</span>
+<div class="w-10 h-10 bg-gradient-to-br from-blue-500 via-purple-600 to-pink-500 rounded-xl flex items-center justify-center text-white font-extrabold text-sm" style="box-shadow:0 4px 15px rgba(59,130,246,0.3)">A</div>
+<span class="text-white font-bold text-xl">Anorev<span class="text-blue-400 font-light">Trading</span></span>
 </div>
-<div id="auth-buttons" class="flex gap-3">
-<button onclick="showLogin()" class="btn">Accedi</button>
-<button onclick="showRegister()" class="btn btn-green">Registrati</button>
+<div id="nav-auth" class="flex items-center gap-3">
+<button onclick="showView('login')" class="btn-ghost text-sm">Accedi</button>
+<button onclick="showView('register')" class="btn text-sm">Registrati</button>
 </div>
-<div id="user-menu" class="hidden items-center gap-4">
-<span id="user-email" class="text-sm text-gray-400"></span>
-<button onclick="logout()" class="btn btn-red text-sm py-2 px-4">Esci</button>
+<div id="nav-user" class="hidden items-center gap-4">
+<span class="flex items-center gap-2"><span class="pulse"></span><span class="text-sm text-gray-400" id="nav-email">Utente</span></span>
+<button onclick="logout()" class="btn-ghost text-sm">Esci</button>
 </div>
-</div>
+</nav>
 
-<!-- AUTH FORMS -->
-<div id="login-form" class="hidden max-w-md mx-auto card">
-<h2 class="text-xl font-bold mb-4">Accedi</h2>
+<div style="padding-top:80px" class="max-w-6xl mx-auto px-4 py-8">
+
+<!-- AUTH VIEWS -->
+<div id="view-login" class="max-w-md mx-auto mt-12">
+<div class="card">
+<div style="text-align:center;margin-bottom:24px">
+<div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center text-white font-extrabold text-xl mx-auto mb-4">A</div>
+<h2 class="text-2xl font-bold">Bentornato</h2>
+<p class="text-gray-500 text-sm mt-1">Accedi alla tua dashboard di trading</p>
+</div>
 <input id="login-email" class="input mb-3" placeholder="Email" type="email">
 <input id="login-pass" class="input mb-4" placeholder="Password" type="password">
-<button onclick="login()" class="btn w-full">Accedi</button>
-<p class="text-gray-500 text-sm mt-3 text-center">Non hai un account? <a href="#" onclick="showRegister()" class="text-blue-400">Registrati</a></p>
+<button onclick="login()" class="btn w-full py-3">Accedi</button>
+<p class="text-gray-500 text-sm mt-4 text-center">Non hai un account? <a href="#" onclick="showView('register')" class="text-blue-400 font-medium">Registrati</a></p>
+</div>
 </div>
 
-<div id="register-form" class="hidden max-w-md mx-auto card">
-<h2 class="text-xl font-bold mb-4">Registrati</h2>
+<div id="view-register" class="max-w-md mx-auto mt-12">
+<div class="card">
+<div style="text-align:center;margin-bottom:24px">
+<div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center text-white font-extrabold text-xl mx-auto mb-4">+</div>
+<h2 class="text-2xl font-bold">Crea Account</h2>
+<p class="text-gray-500 text-sm mt-1">Inizia a fare trading automatico</p>
+</div>
 <input id="reg-email" class="input mb-3" placeholder="Email" type="email">
-<input id="reg-username" class="input mb-3" placeholder="Username (opzionale)">
+<input id="reg-user" class="input mb-3" placeholder="Username">
 <input id="reg-pass" class="input mb-4" placeholder="Password (min 6 caratteri)" type="password">
-<button onclick="register()" class="btn btn-green w-full">Registrati</button>
-<p class="text-gray-500 text-sm mt-3 text-center">Hai già un account? <a href="#" onclick="showLogin()" class="text-blue-400">Accedi</a></p>
+<button onclick="register()" class="btn btn-green w-full py-3">Crea Account</button>
+<p class="text-gray-500 text-sm mt-4 text-center">Hai già un account? <a href="#" onclick="showView('login')" class="text-blue-400 font-medium">Accedi</a></p>
+</div>
 </div>
 
-<!-- DASHBOARD (protetta) -->
-<div id="dashboard" class="hidden">
+<!-- DASHBOARD -->
+<div id="view-dashboard" class="hidden">
 
-<div class="nav flex gap-2 mb-6 flex-wrap">
-<a href="#" onclick="showPage('overview')" class="active" id="nav-overview">📊 Panoramica</a>
-<a href="#" onclick="showPage('keys')" id="nav-keys">🔑 API Keys</a>
-<a href="#" onclick="showPage('trades')" id="nav-trades">📋 Storico</a>
+<!-- Tabs -->
+<div class="flex gap-1 mb-6 flex-wrap bg-[#111827] rounded-xl p-1">
+<div class="tab active" onclick="switchTab('overview',this)">📊 Panoramica</div>
+<div class="tab" onclick="switchTab('apikeys',this)">🔑 API</div>
+<div class="tab" onclick="switchTab('trades',this)">📋 Storico</div>
+<div class="tab" onclick="switchTab('fees',this)">💰 Commissioni</div>
+<div class="tab" onclick="switchTab('settings',this)">⚙️ Impostazioni</div>
 </div>
 
-<div id="page-overview">
-<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-<div class="card"><div class="text-gray-400 text-sm">Saldo</div><div id="d-balance" class="text-2xl font-bold mt-1">$0.00</div></div>
-<div class="card"><div class="text-gray-400 text-sm">Profitto Totale</div><div id="d-pnl" class="text-2xl font-bold mt-1 text-green-400">$0.00</div></div>
-<div class="card"><div class="text-gray-400 text-sm">Commissioni Pagate</div><div id="d-fees" class="text-2xl font-bold mt-1">$0.00</div></div>
+<!-- Overview -->
+<div id="tab-overview">
+<div class="grid-3 mb-6">
+<div class="card"><div class="stat-label">Saldo Totale</div><div class="stat-value text-white" id="d-balance">$0.00</div></div>
+<div class="card"><div class="stat-label">Profitto Realizzato</div><div class="stat-value" id="d-pnl">$0.00</div></div>
+<div class="card"><div class="stat-label">Commissioni Pagate</div><div id="d-fees" class="stat-value text-blue-400">$0.00</div></div>
 </div>
 
-<div class="card mb-4">
+<div class="card mb-6">
 <div class="flex items-center justify-between mb-4">
-<h3 class="font-bold">Posizioni Aperte</h3>
-<span id="fee-badge" class="text-xs bg-blue-900 text-blue-300 px-3 py-1 rounded-full"></span>
+<h3 class="font-bold text-lg">Posizioni Aperte <span class="badge badge-green" id="open-count">0</span></h3>
+<span id="fee-badge" class="badge badge-blue">Fee 15%</span>
 </div>
-<div id="open-trades" class="text-gray-400 text-sm">Nessuna posizione aperta</div>
+<div id="open-trades" class="text-gray-500 text-center py-8">Nessuna posizione aperta</div>
 </div>
 
 <div class="card">
-<h3 class="font-bold mb-3">Ultime Operazioni</h3>
-<div id="closed-trades" class="text-gray-400 text-sm">Nessuna operazione</div>
+<h3 class="font-bold text-lg mb-4">Ultime Operazioni</h3>
+<div id="closed-trades"><div class="text-gray-500 text-center py-8">Nessuna operazione</div></div>
 </div>
 </div>
 
-<div id="page-keys" class="hidden">
-<div class="card max-w-lg">
-<h3 class="font-bold mb-4">Collega il tuo Exchange</h3>
-<p class="text-gray-400 text-sm mb-4">Inserisci le tue API Key Bybit (permessi: lettura + trading).<br>Le tue chiavi sono crittografate e mai condivise.</p>
-<input id="api-key-input" class="input mb-3" placeholder="API Key Bybit">
-<input id="api-secret-input" class="input mb-3" placeholder="API Secret Bybit" type="password">
+<!-- API Keys -->
+<div id="tab-apikeys" class="hidden">
+<div class="card max-w-2xl mx-auto">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-12 h-12 bg-[#1e3a5f] rounded-xl flex items-center justify-center text-2xl">🔑</div>
+<div><h3 class="font-bold text-lg">Exchange API</h3><p class="text-gray-500 text-sm">Collega il tuo exchange per iniziare il trading automatico</p></div>
+</div>
+<div id="api-status" class="mb-4"></div>
+<div class="mb-4">
+<label class="text-sm text-gray-400 mb-1 block">API Key</label>
+<input id="api-key-input" class="input" placeholder="Inserisci la tua API Key Bybit">
+</div>
+<div class="mb-4">
+<label class="text-sm text-gray-400 mb-1 block">API Secret</label>
+<input id="api-secret-input" class="input" placeholder="Inserisci la tua API Secret" type="password">
+</div>
 <button onclick="saveKeys()" class="btn w-full">Collega API</button>
-<div id="api-status" class="mt-3 text-sm"></div>
+<div class="mt-4 p-4 bg-[#0a0e1a] rounded-xl border border-[#1f2937]">
+<p class="text-xs text-gray-500">🔒 Le tue chiavi sono crittografate e mai condivise.</p>
+<p class="text-xs text-gray-500 mt-1">Permessi richiesti: lettura saldo + trading (no prelievi).</p>
+</div>
 </div>
 </div>
 
-<div id="page-trades" class="hidden">
+<!-- Trades History -->
+<div id="tab-trades" class="hidden">
 <div class="card">
-<h3 class="font-bold mb-3">Storico Completo</h3>
-<div id="all-trades" class="text-gray-400 text-sm">Caricamento...</div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="font-bold text-lg">Storico Operazioni</h3>
+</div>
+<div id="all-trades"><div class="text-gray-500 text-center py-8">Nessuna operazione ancora</div></div>
+</div>
+</div>
+
+<!-- Fees -->
+<div id="tab-fees" class="hidden">
+<div class="grid-3 mb-6">
+<div class="card"><div class="stat-label">Commissione Applicata</div><div class="stat-value text-blue-400">15%</div><div class="text-gray-500 text-sm mt-1">Sui profitti realizzati</div></div>
+<div class="card"><div class="stat-label">Commissioni Totali</div><div class="stat-value" id="fees-total">$0.00</div></div>
+<div class="card"><div class="stat-label">Stato</div><div class="stat-value"><span class="badge badge-green">Attivo</span></div></div>
+</div>
+<div class="card">
+<p class="text-gray-400 text-sm">Le commissioni vengono calcolate automaticamente sui profitti di ogni operazione chiusa in positivo. Nessuna commissione sulle operazioni in perdita.</p>
+</div>
+</div>
+
+<!-- Settings -->
+<div id="tab-settings" class="hidden">
+<div class="card max-w-2xl mx-auto">
+<h3 class="font-bold text-lg mb-4">Impostazioni Account</h3>
+<div class="mb-4">
+<label class="text-sm text-gray-400 mb-1 block">Username</label>
+<input id="settings-username" class="input" placeholder="Il tuo username">
+</div>
+<div class="mb-4">
+<label class="text-sm text-gray-400 mb-1 block">Email</label>
+<input id="settings-email" class="input" placeholder="La tua email" disabled style="opacity:0.5">
+</div>
+<button onclick="saveSettings()" class="btn">Salva Impostazioni</button>
 </div>
 </div>
 
 </div>
-
 </div>
+
+<div id="toast" class="toast hidden"></div>
 
 <script>
 const API = '/api';
 let token = localStorage.getItem('token');
 
-function api(path, data, method='POST') {
-  return fetch(API+path, {
-    method,
-    headers: {'Content-Type':'application/json', ...(token?{Authorization:'Bearer '+token}:{})},
-    body: data?JSON.stringify(data):undefined
-  }).then(r=>r.json());
+function toast(msg, type='success'){const t=document.getElementById('toast');t.className='toast toast-'+type;t.textContent=msg;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3000)}
+function api(path,data,method='POST'){return fetch(API+path,{method,headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:data?JSON.stringify(data):undefined}).then(r=>r.json())}
+
+function showView(v){document.querySelectorAll('[id^=view-]').forEach(e=>e.classList.add('hidden'));const el=document.getElementById('view-'+v);if(el)el.classList.remove('hidden')}
+function switchTab(t,el){document.querySelectorAll('[id^=tab-]').forEach(e=>e.classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));if(el)el.classList.add('active')}
+
+async function login(){
+const r=await api('/login',{email:document.getElementById('login-email').value,password:document.getElementById('login-pass').value});
+if(r.token){token=r.token;localStorage.setItem('token',r.token);loadDash();}else toast(r.error||'Errore login','error')}
+
+async function register(){
+const r=await api('/register',{email:document.getElementById('reg-email').value,password:document.getElementById('reg-pass').value,username:document.getElementById('reg-user').value});
+if(r.token){token=r.token;localStorage.setItem('token',r.token);loadDash();}else toast(r.error||'Errore registrazione','error')}
+
+function logout(){token=null;localStorage.removeItem('token');document.getElementById('nav-user').classList.add('hidden');document.getElementById('nav-auth').classList.remove('hidden');showView('login')}
+
+async function saveKeys(){
+const r=await api('/keys',{api_key:document.getElementById('api-key-input').value,api_secret:document.getElementById('api-secret-input').value});
+if(r.success){toast('API collegate con successo!');loadDash();}else toast(r.error||'Errore','error')}
+
+async function loadDash(){
+const r=await fetch(API+'/dashboard',{headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
+document.getElementById('nav-auth').classList.add('hidden');document.getElementById('nav-user').classList.remove('hidden');
+document.getElementById('nav-email').innerText=r.username||'Utente';
+showView('dashboard');
+document.getElementById('d-balance').innerText='$'+r.balance.toFixed(2);
+const pnlClass=r.totalPnl>=0?'text-green-400':'text-red-400';
+document.getElementById('d-pnl').innerHTML=(r.totalPnl>=0?'+':'')+'$'+r.totalPnl.toFixed(2);
+document.getElementById('d-pnl').className='stat-value '+pnlClass;
+document.getElementById('d-fees').innerText='$'+r.totalFees.toFixed(2);
+document.getElementById('fee-badge').innerHTML='Fee '+r.feePct+'%';
+document.getElementById('fees-total').innerText='$'+r.totalFees.toFixed(2);
+
+if(r.apiConnected) document.getElementById('api-status').innerHTML='<div class="p-3 bg-green-900/30 rounded-xl text-green-400 text-sm flex items-center gap-2">✅ API collegate — Il bot è attivo</div>';
+else document.getElementById('api-status').innerHTML='<div class="p-3 bg-yellow-900/30 rounded-xl text-yellow-400 text-sm flex items-center gap-2">⚠️ API non collegate — Collega le tue chiavi per iniziare</div>';
+
+if(r.openTrades.length==0){
+document.getElementById('open-count').textContent='0';
+document.getElementById('open-trades').innerHTML='<div class="text-gray-500 text-center py-8">Nessuna posizione aperta — Il bot sta monitorando i mercati</div>';
+}else{
+document.getElementById('open-count').textContent=r.openTrades.length;
+document.getElementById('open-trades').innerHTML='<table><tr><th>Asset</th><th>Direzione</th><th>Entry</th><th>Qty</th></tr>'+r.openTrades.map(t=>'<tr><td><b>'+t.symbol+'</b></td><td><span class="badge '+(t.side==='Buy'?'badge-green':'badge-red')+'">'+(t.side==='Buy'?'LONG':'SHORT')+'</span></td><td>$'+t.entry.toFixed(2)+'</td><td>'+t.qty+'</td></tr>').join('')+'</table>';
 }
 
-function showLogin() { hideAll(); document.getElementById('login-form').classList.remove('hidden'); }
-function showRegister() { hideAll(); document.getElementById('register-form').classList.remove('hidden'); }
-function hideAll() {
-  document.getElementById('login-form').classList.add('hidden');
-  document.getElementById('register-form').classList.add('hidden');
-  document.getElementById('dashboard').classList.add('hidden');
+if(r.closedTrades.length==0) document.getElementById('closed-trades').innerHTML='<div class="text-gray-500 text-center py-8">Nessuna operazione ancora</div>';
+else document.getElementById('closed-trades').innerHTML='<table><tr><th>Asset</th><th>Entry</th><th>Exit</th><th>PnL</th><th>Fee</th></tr>'+r.closedTrades.map(t=>'<tr><td><b>'+t.symbol+'</b> <span class="badge '+(t.side==='Buy'?'badge-green':'badge-red')+'">'+(t.side==='Buy'?'L':'S')+'</span></td><td>$'+t.entry.toFixed(2)+'</td><td>$'+(t.exit_price||0).toFixed(2)+'</td><td class="'+(t.pnl>=0?'text-green-400':'text-red-400')+'">'+(t.pnl>=0?'+':'')+'$'+t.pnl.toFixed(2)+'</td><td>$'+(t.fee||0).toFixed(2)+'</td></tr>').join('')+'</table>';
+
+document.getElementById('all-trades').innerHTML=document.getElementById('closed-trades').innerHTML;
+document.getElementById('settings-email').value=localStorage.getItem('email')||'';
 }
 
-async function login() {
-  const r = await api('/login', {email: document.getElementById('login-email').value, password: document.getElementById('login-pass').value});
-  if(r.token) { token=r.token; localStorage.setItem('token',r.token); loadDashboard(); }
-  else alert(r.error||'Errore login');
-}
-
-async function register() {
-  const r = await api('/register', {email: document.getElementById('reg-email').value, password: document.getElementById('reg-pass').value, username: document.getElementById('reg-username').value});
-  if(r.token) { token=r.token; localStorage.setItem('token',r.token); loadDashboard(); }
-  else alert(r.error||'Errore registrazione');
-}
-
-function logout() { token=null; localStorage.removeItem('token'); document.getElementById('user-menu').classList.add('hidden'); document.getElementById('auth-buttons').classList.remove('hidden'); hideAll(); showLogin(); }
-
-function showPage(p) {
-  document.querySelectorAll('[id^=page-]').forEach(el=>el.classList.add('hidden'));
-  document.querySelectorAll('.nav a').forEach(el=>el.classList.remove('active'));
-  document.getElementById('page-'+p).classList.remove('hidden');
-  document.getElementById('nav-'+p).classList.add('active');
-}
-
-async function saveKeys() {
-  const r = await api('/keys', {api_key: document.getElementById('api-key-input').value, api_secret: document.getElementById('api-secret-input').value});
-  document.getElementById('api-status').innerHTML = r.success?'<span class="text-green-400">✅ API collegate con successo!</span>':'<span class="text-red-400">❌ '+r.error+'</span>';
-  loadDashboard();
-}
-
-async function loadDashboard() {
-  const r = await fetch(API+'/dashboard', {headers:{Authorization:'Bearer '+token}}).then(r=>r.json());
-  
-  document.getElementById('auth-buttons').classList.add('hidden');
-  document.getElementById('user-menu').classList.remove('hidden');
-  document.getElementById('user-email').innerText = 'Utente';
-  
-  document.getElementById('login-form').classList.add('hidden');
-  document.getElementById('register-form').classList.add('hidden');
-  document.getElementById('dashboard').classList.remove('hidden');
-  
-  // Stats
-  document.getElementById('d-balance').innerText = '$'+r.balance.toFixed(2);
-  document.getElementById('d-pnl').innerText = (r.totalPnl>=0?'+':'')+'$'+r.totalPnl.toFixed(2);
-  document.getElementById('d-pnl').className = 'text-2xl font-bold mt-1 '+(r.totalPnl>=0?'text-green-400':'text-red-400');
-  document.getElementById('d-fees').innerText = '$'+r.totalFees.toFixed(2);
-  document.getElementById('fee-badge').innerText = 'Fee: '+r.feePct+'%';
-  
-  // API status
-  document.getElementById('api-status').innerHTML = r.apiConnected?'<span class="text-green-400">✅ API collegate</span>':'<span class="text-yellow-400">⚠️ API non collegate</span>';
-  
-  // Open trades
-  if(r.openTrades.length==0) document.getElementById('open-trades').innerHTML = 'Nessuna posizione aperta';
-  else document.getElementById('open-trades').innerHTML = r.openTrades.map(t=>'<div class="flex justify-between py-2 border-b border-gray-800"><span><b>'+t.symbol+'</b> '+(t.side=='Buy'?'🟢':'🔴')+'</span><span>$'+t.entry.toFixed(2)+'</span></div>').join('');
-  
-  // Closed trades
-  if(r.closedTrades.length==0) document.getElementById('closed-trades').innerHTML = 'Nessuna operazione';
-  else document.getElementById('closed-trades').innerHTML = r.closedTrades.map(t=>'<div class="flex justify-between py-2 border-b border-gray-800"><span>'+t.symbol+' '+(t.side=='Buy'?'🟢':'🔴')+'</span><span class="'+(t.pnl>=0?'text-green-400':'text-red-400')+'">'+(t.pnl>=0?'+':'')+'$'+t.pnl.toFixed(2)+'</span></div>').join('');
-}
-
-// Auto login se token presente
-if(token) loadDashboard();
+if(token){try{loadDash()}catch(e){}}
 </script>
 </body>
 </html>
