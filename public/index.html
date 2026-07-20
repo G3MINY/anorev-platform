@@ -5,78 +5,110 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anorev — Trading Intelligence</title>
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 tailwind.config={theme:{extend:{colors:{anorev:{50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',400:'#818cf8',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81',950:'#1e1b4b'}}}}}
 </script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#020617;color:#f1f5f9;font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
-.bg-grid{background-image:radial-gradient(rgba(99,102,241,0.08) 1px,transparent 1px);background-size:40px 40px}
-.bg-glow{position:fixed;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(ellipse at 50% 50%,rgba(99,102,241,0.03) 0%,transparent 50%);pointer-events:none;z-index:0}
-.glass{border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-.card{background:linear-gradient(135deg,rgba(30,41,59,0.8),rgba(15,23,42,0.8));border:1px solid rgba(255,255,255,0.06);border-radius:16px;transition:all .3s cubic-bezier(.4,0,.2,1)}
-.card:hover{border-color:rgba(99,102,241,0.3);transform:translateY(-2px);box-shadow:0 20px 40px rgba(0,0,0,0.4)}
-.input{background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:14px 18px;color:#f1f5f9;width:100%;outline:none;font-size:14px;transition:all .3s;font-family:'Inter',sans-serif}
-.input:focus{border-color:#6366f1;box-shadow:0 0 0 3px rgba(99,102,241,0.15),0 4px 20px rgba(99,102,241,0.1)}
-.btn{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border:none;border-radius:12px;padding:14px 28px;cursor:pointer;font-weight:600;transition:all .3s;font-size:15px;position:relative;overflow:hidden}
-.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(99,102,241,0.3)}
-.btn:active{transform:translateY(0)}
-.btn-green{background:linear-gradient(135deg,#10b981,#059669)}
-.btn-green:hover{box-shadow:0 12px 30px rgba(16,185,129,0.3)}
-.btn-red{background:linear-gradient(135deg,#ef4444,#dc2626)}
-.btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.1);color:#f1f5f9;padding:12px 24px;border-radius:12px;cursor:pointer;font-weight:500;transition:all .3s;font-size:14px}
-.btn-outline:hover{border-color:rgba(99,102,241,0.5);background:rgba(99,102,241,0.1)}
-.tab{padding:10px 20px;border-radius:10px;font-weight:500;font-size:14px;transition:all .3s;cursor:pointer;color:#64748b}
-.tab:hover{background:rgba(99,102,241,0.1);color:#e2e8f0}
-.tab.active{background:rgba(99,102,241,0.15);color:#818cf8;box-shadow:inset 0 1px 0 rgba(99,102,241,0.2)}
-.mono{font-family:'JetBrains Mono',monospace}
-.gradient-text{background:linear-gradient(135deg,#818cf8,#6366f1,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.gradient-border{position:relative}
-.gradient-border::before{content:'';position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(168,85,247,0.3),rgba(99,102,241,0.3));z-index:-1;opacity:0;transition:opacity .3s}
-.gradient-border:hover::before{opacity:1}
-.pulse{width:8px;height:8px;background:#10b981;border-radius:50%;display:inline-block;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.2)}}
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.3px}
-.badge-green{background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.2)}
-.badge-red{background:rgba(239,68,68,0.15);color:#f87171;border:1px solid rgba(239,68,68,0.2)}
-.badge-blue{background:rgba(99,102,241,0.15);color:#818cf8;border:1px solid rgba(99,102,241,0.2)}
-.badge-yellow{background:rgba(234,179,8,0.15);color:#facc15;border:1px solid rgba(234,179,8,0.2)}
-.shimmer{background:linear-gradient(90deg,transparent,rgba(255,255,255,0.03),transparent);background-size:200% 100%;animation:shimmer 3s infinite}
-@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th{text-align:left;padding:14px 12px;color:#64748b;font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid rgba(255,255,255,0.06)}
-td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,0.04)}
-tr:hover td{background:rgba(99,102,241,0.03)}
-.toast{position:fixed;bottom:24px;right:24px;padding:16px 24px;border-radius:12px;font-size:14px;font-weight:500;z-index:100;animation:slideUp .3s ease-out;max-width:420px;border:1px solid}
+body{background:#030712;color:#f1f5f9;font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ─── Sfondo cosmico con griglia e orbs ─── */
+.bg-cosmic{background:#030712;background-image:
+radial-gradient(ellipse 80% 60% at 20% 20%,rgba(99,102,241,0.08) 0%,transparent 60%),
+radial-gradient(ellipse 60% 50% at 80% 80%,rgba(139,92,246,0.06) 0%,transparent 60%),
+radial-gradient(ellipse 40% 40% at 50% 50%,rgba(6,182,212,0.04) 0%,transparent 50%),
+linear-gradient(rgba(99,102,241,0.03) 1px,transparent 1px),
+linear-gradient(90deg,rgba(99,102,241,0.03) 1px,transparent 1px);
+background-size:100% 100%,100% 100%,100% 100%,40px 40px,40px 40px}
+
+/* ─── Glass panel premium ─── */
+.glass{background:linear-gradient(135deg,rgba(255,255,255,0.04),rgba(255,255,255,0.01));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.06)}
+.glass-strong{background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,0.08)}
+
+/* ─── Card flottanti con ombre multilayer ─── */
+.card{background:linear-gradient(145deg,rgba(15,23,42,0.9),rgba(2,6,23,0.95));border:1px solid rgba(255,255,255,0.06);border-radius:16px;transition:all .4s cubic-bezier(.4,0,.2,1);box-shadow:0 1px 2px rgba(0,0,0,0.3),0 4px 12px rgba(0,0,0,0.2),0 0 0 1px rgba(255,255,255,0.02) inset}
+.card:hover{border-color:rgba(99,102,241,0.2);transform:translateY(-3px);box-shadow:0 1px 2px rgba(0,0,0,0.3),0 8px 24px rgba(0,0,0,0.3),0 0 40px rgba(99,102,241,0.05),0 0 0 1px rgba(99,102,241,0.08) inset}
+
+/* ─── Input incavati (sunken) ─── */
+.input{background:rgba(2,6,23,0.8);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:14px 18px;color:#f1f5f9;width:100%;outline:none;font-size:14px;transition:all .3s cubic-bezier(.4,0,.2,1);font-family:'Inter',sans-serif;box-shadow:inset 0 2px 4px rgba(0,0,0,0.3)}
+.input:focus{border-color:#6366f1;box-shadow:inset 0 2px 4px rgba(0,0,0,0.3),0 0 0 3px rgba(99,102,241,0.12),0 0 20px rgba(99,102,241,0.05)}
+
+/* ─── Bottoni con shimmer ─── */
+.btn{background:linear-gradient(135deg,#6366f1,#4f46e5,#6366f1);background-size:200% 200%;color:#fff;border:none;border-radius:12px;padding:14px 28px;cursor:pointer;font-weight:600;transition:all .4s cubic-bezier(.4,0,.2,1);font-size:15px;position:relative;overflow:hidden;box-shadow:0 4px 16px rgba(99,102,241,0.2)}
+.btn::after{content:'';position:absolute;top:0;left:-75%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);transform:skewX(-25deg);transition:left .6s}
+.btn:hover::after{left:125%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(99,102,241,0.35)}.btn:active{transform:translateY(0)}
+.btn-green{background:linear-gradient(135deg,#10b981,#059669,#10b981);background-size:200% 200%}.btn-green:hover{box-shadow:0 8px 28px rgba(16,185,129,0.35)}
+.btn-red{background:linear-gradient(135deg,#ef4444,#dc2626,#ef4444);background-size:200% 200%}.btn-red:hover{box-shadow:0 8px 28px rgba(239,68,68,0.35)}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.08);color:#f1f5f9;padding:12px 24px;border-radius:12px;cursor:pointer;font-weight:500;transition:all .3s cubic-bezier(.4,0,.2,1);font-size:14px}
+.btn-outline:hover{border-color:rgba(99,102,241,0.4);background:rgba(99,102,241,0.08);box-shadow:0 0 20px rgba(99,102,241,0.05)}
+
+/* ─── Tabs animati ─── */
+.tab{padding:10px 22px;border-radius:10px;font-weight:500;font-size:14px;transition:all .4s cubic-bezier(.4,0,.2,1);cursor:pointer;color:#64748b;position:relative}
+.tab:hover{background:rgba(99,102,241,0.08);color:#e2e8f0}
+.tab.active{background:rgba(99,102,241,0.12);color:#818cf8;box-shadow:inset 0 1px 0 rgba(99,102,241,0.15),0 0 20px rgba(99,102,241,0.05)}
+.tab.active::before{content:'';position:absolute;inset:-1px;border-radius:inherit;background:linear-gradient(135deg,rgba(99,102,241,0.3),rgba(139,92,246,0.3),rgba(99,102,241,0.3));z-index:-1;animation:borderRotate 3s linear infinite;opacity:0.6}
+@keyframes borderRotate{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+
+/* ─── Badge ─── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 14px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.3px}
+.badge-green{background:rgba(16,185,129,0.1);color:#34d399;border:1px solid rgba(16,185,129,0.15);box-shadow:0 0 12px rgba(16,185,129,0.05)}
+.badge-red{background:rgba(239,68,68,0.1);color:#f87171;border:1px solid rgba(239,68,68,0.15)}
+.badge-blue{background:rgba(99,102,241,0.1);color:#818cf8;border:1px solid rgba(99,102,241,0.15)}
+.badge-cyan{background:rgba(6,182,212,0.1);color:#22d3ee;border:1px solid rgba(6,182,212,0.15)}
+
+/* ─── Pulse LED ─── */
+.pulse{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pulse.green{background:#10b981;box-shadow:0 0 8px #10b981;animation:pulseGreen 2s infinite}
+.pulse.amber{background:#f59e0b;box-shadow:0 0 8px #f59e0b;animation:pulseAmber 2s infinite}
+@keyframes pulseGreen{0%,100%{opacity:1;box-shadow:0 0 8px #10b981}50%{opacity:.5;box-shadow:0 0 16px #10b981}}
+@keyframes pulseAmber{0%,100%{opacity:1;box-shadow:0 0 8px #f59e0b}50%{opacity:.5;box-shadow:0 0 16px #f59e0b}}
+
+/* ─── Sparkline container ─── */
+.sparkline{position:absolute;bottom:0;right:0;opacity:0.15}
+
+/* ─── Transizioni pagine e tab ─── */
+.fade-up{animation:fadeUp .45s cubic-bezier(.4,0,.2,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.tab-content{animation:fadeUp .35s cubic-bezier(.4,0,.2,1)}
+
+/* ─── Tabelle spaziate ─── */
+.table-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04);transition:all .3s cubic-bezier(.4,0,.2,1)}
+.table-row:hover{background:rgba(99,102,241,0.04);border-color:rgba(99,102,241,0.1);transform:scale(1.005)}
+
+/* ─── Toast ─── */
+.toast{position:fixed;bottom:24px;right:24px;padding:16px 24px;border-radius:12px;font-size:14px;font-weight:500;z-index:100;animation:slideUp .35s ease-out;max-width:420px;border:1px solid;backdrop-filter:blur(16px)}
 .toast-success{background:rgba(16,185,129,0.1);color:#34d399;border-color:rgba(16,185,129,0.2)}
 .toast-error{background:rgba(239,68,68,0.1);color:#f87171;border-color:rgba(239,68,68,0.2)}
 @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* ─── Scrollbar ─── */
 ::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:#020617}
-::-webkit-scrollbar-thumb{background:rgba(99,102,241,0.3);border-radius:3px}
-::-webkit-scrollbar-thumb:hover{background:rgba(99,102,241,0.5)}
-.fade-in{animation:fadeIn .5s ease-out}
-@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar-track{background:#030712}
+::-webkit-scrollbar-thumb{background:rgba(99,102,241,0.25);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(99,102,241,0.4)}
+
+/* ─── Vault terminal ─── */
+.vault{border:1px solid rgba(6,182,212,0.15);background:linear-gradient(135deg,rgba(2,6,23,0.95),rgba(15,23,42,0.9));box-shadow:inset 0 0 40px rgba(6,182,212,0.02),0 0 30px rgba(6,182,212,0.03)}
 </style>
 </head>
-<body class="bg-grid">
-<div class="bg-glow"></div>
+<body class="bg-cosmic">
 
 <!-- NAV -->
-<nav class="glass fixed top-0 left-0 right-0 z-50" style="background:rgba(2,6,23,0.9)">
+<nav class="glass-strong fixed top-0 left-0 right-0 z-50" style="background:rgba(3,7,18,0.92)">
 <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
 <div class="flex items-center gap-3">
-<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center text-white font-extrabold text-sm" style="box-shadow:0 4px 20px rgba(99,102,241,0.3)">A</div>
-<span class="text-white font-bold text-lg">Anorev</span>
-<span class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-medium">BETA</span>
+<div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center text-white font-extrabold text-sm" style="box-shadow:0 4px 24px rgba(99,102,241,0.35)">A</div>
+<span class="text-white font-bold text-lg" style="font-family:'Outfit',sans-serif">Anorev</span>
+<span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-medium">BETA</span>
 </div>
 <div id="nav-auth" class="flex items-center gap-3">
 <button onclick="showView('login')" class="btn-outline text-sm px-5 py-2.5">Accedi</button>
 <button onclick="showView('register')" class="btn text-sm px-5 py-2.5">Registrati</button>
 </div>
 <div id="nav-user" class="hidden items-center gap-4">
-<span class="flex items-center gap-2 text-sm text-slate-400"><span class="pulse"></span><span id="nav-email">Utente</span></span>
+<span class="flex items-center gap-2 text-sm text-slate-400"><span class="pulse green"></span><span id="nav-email">Utente</span></span>
 <button onclick="logout()" class="btn-outline text-sm px-4 py-2">Esci</button>
 </div>
 </div>
@@ -85,12 +117,12 @@ tr:hover td{background:rgba(99,102,241,0.03)}
 <main class="pt-24 pb-16 px-4 relative z-10">
 <div class="max-w-7xl mx-auto">
 
-<!-- AUTH -->
-<div id="view-login" class="max-w-md mx-auto mt-8 fade-in">
+<!-- LOGIN -->
+<div id="view-login" class="max-w-md mx-auto mt-8 fade-up">
 <div class="card p-8">
 <div class="text-center mb-8">
-<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-2xl font-extrabold text-white" style="box-shadow:0 8px 30px rgba(99,102,241,0.3)">A</div>
-<h2 class="text-2xl font-bold text-white">Bentornato</h2>
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-cyan-500 flex items-center justify-center text-2xl font-extrabold text-white" style="box-shadow:0 8px 32px rgba(99,102,241,0.35)">A</div>
+<h2 class="text-2xl font-bold text-white" style="font-family:'Outfit',sans-serif">Bentornato</h2>
 <p class="text-slate-400 mt-2 text-sm">Accedi al tuo pannello di trading</p>
 </div>
 <input id="login-email" class="input mb-3" placeholder="Indirizzo email" type="email">
@@ -100,91 +132,110 @@ tr:hover td{background:rgba(99,102,241,0.03)}
 </div>
 </div>
 
-<div id="view-register" class="max-w-md mx-auto mt-8 fade-in">
+<!-- REGISTER -->
+<div id="view-register" class="max-w-md mx-auto mt-8 fade-up">
 <div class="card p-8">
 <div class="text-center mb-8">
-<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-2xl font-extrabold text-white" style="box-shadow:0 8px 30px rgba(16,185,129,0.3)">+</div>
-<h2 class="text-2xl font-bold text-white">Crea Account</h2>
+<div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center text-2xl font-extrabold text-white" style="box-shadow:0 8px 32px rgba(16,185,129,0.35)">+</div>
+<h2 class="text-2xl font-bold text-white" style="font-family:'Outfit',sans-serif">Crea Account</h2>
 <p class="text-slate-400 mt-2 text-sm">Inizia il tuo viaggio nel trading automatico</p>
 </div>
 <input id="reg-email" class="input mb-3" placeholder="Indirizzo email" type="email">
 <input id="reg-user" class="input mb-3" placeholder="Nome utente">
 <input id="reg-pass" class="input mb-5" placeholder="Password (min 6 caratteri)" type="password">
 <button onclick="register()" class="btn btn-green w-full py-3.5 text-base">Crea Account</button>
-<p class="text-slate-500 text-sm mt-6 text-center">Hai già un account? <a href="#" onclick="showView('login')" class="text-indigo-400 hover:text-indigo-300 font-medium transition">Accedi</a></p>
+<p class="text-slate-500 text-sm mt-6 text-center">Hai gi&agrave; un account? <a href="#" onclick="showView('login')" class="text-indigo-400 hover:text-indigo-300 font-medium transition">Accedi</a></p>
 </div>
 </div>
 
 <!-- DASHBOARD -->
-<div id="view-dashboard" class="hidden fade-in">
+<div id="view-dashboard" class="hidden fade-up">
 
-<!-- Stats top bar -->
+<!-- Telemetry widgets -->
 <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-<div class="card p-5"><p class="text-slate-400 text-xs font-medium uppercase tracking-widest">Saldo Totale</p><p class="text-2xl font-bold text-white mt-1.5" id="d-balance">$0.00</p></div>
-<div class="card p-5"><p class="text-slate-400 text-xs font-medium uppercase tracking-widest">Profitto Realizzato</p><p class="text-2xl font-bold mt-1.5" id="d-pnl">$0.00</p></div>
-<div class="card p-5"><p class="text-slate-400 text-xs font-medium uppercase tracking-widest">Fee Maturare</p><p class="text-2xl font-bold text-indigo-400 mt-1.5" id="d-fees">$0.00</p></div>
-<div class="card p-5"><p class="text-slate-400 text-xs font-medium uppercase tracking-widest">Commissione</p><p class="text-lg font-bold text-white mt-1.5"><span class="badge badge-blue" id="fee-badge">15%</span></p></div>
+<div class="card p-5 relative overflow-hidden">
+<svg class="sparkline" width="120" height="40" viewBox="0 0 120 40"><path d="M0,30 Q15,28 30,20 Q45,12 60,18 Q75,24 90,10 Q105,2 120,8" fill="none" stroke="#6366f1" stroke-width="1.5" opacity="0.4"/><path d="M0,30 Q15,28 30,20 Q45,12 60,18 Q75,24 90,10 Q105,2 120,8" fill="url(#g1)" opacity="0.08"/></svg>
+<svg height="0"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366f1" stop-opacity="1"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs></svg>
+<p class="text-slate-400 text-xs font-medium uppercase tracking-widest">Saldo Totale</p>
+<p class="text-2xl font-bold mt-1.5" style="font-family:'JetBrains Mono',monospace" id="d-balance">$0.00</p>
+</div>
+<div class="card p-5 relative overflow-hidden">
+<svg class="sparkline" width="120" height="40" viewBox="0 0 120 40"><path d="M0,35 Q15,30 30,28 Q45,25 60,22 Q75,18 90,15 Q105,10 120,12" fill="none" stroke="#10b981" stroke-width="1.5" opacity="0.4"/></svg>
+<p class="text-slate-400 text-xs font-medium uppercase tracking-widest">Profitto Realizzato</p>
+<p class="text-2xl font-bold mt-1.5" style="font-family:'JetBrains Mono',monospace" id="d-pnl">$0.00</p>
+</div>
+<div class="card p-5 relative overflow-hidden">
+<svg class="sparkline" width="120" height="40" viewBox="0 0 120 40"><path d="M0,20 Q15,22 30,18 Q45,15 60,20 Q75,25 90,18 Q105,12 120,15" fill="none" stroke="#818cf8" stroke-width="1.5" opacity="0.4"/></svg>
+<p class="text-slate-400 text-xs font-medium uppercase tracking-widest">Fee Maturare</p>
+<p class="text-2xl font-bold mt-1.5" style="font-family:'JetBrains Mono',monospace;color:#818cf8" id="d-fees">$0.00</p>
+</div>
+<div class="card p-5">
+<p class="text-slate-400 text-xs font-medium uppercase tracking-widest">Commissione</p>
+<p class="mt-2"><span class="badge badge-blue" id="fee-badge">15%</span></p>
+<div class="mt-3 h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" style="width:15%"></div></div>
+</div>
 </div>
 
 <!-- Tabs -->
-<div class="flex gap-1 mb-6 flex-wrap bg-slate-900/50 rounded-xl p-1 border border-white/5">
+<div class="glass-strong rounded-xl p-1 mb-6 flex gap-1 flex-wrap">
 <div class="tab active" onclick="switchTab('overview',this)"><span class="mr-1.5">📊</span>Panoramica</div>
 <div class="tab" onclick="switchTab('apikeys',this)"><span class="mr-1.5">🔑</span>API Keys</div>
 <div class="tab" onclick="switchTab('trades',this)"><span class="mr-1.5">📋</span>Storico</div>
 <div class="tab" onclick="switchTab('fees',this)"><span class="mr-1.5">💰</span>Commissioni</div>
 </div>
 
-<!-- Overview Tab -->
-<div id="tab-overview">
+<!-- Overview -->
+<div id="tab-overview" class="tab-content">
 <div class="card p-6 mb-6">
 <div class="flex items-center justify-between mb-5">
-<h3 class="text-lg font-bold text-white">Posizioni Aperte <span class="badge badge-green ml-2" id="open-count">0</span></h3>
+<h3 class="text-lg font-bold text-white" style="font-family:'Outfit',sans-serif">Posizioni Aperte <span class="badge badge-green ml-2" id="open-count">0</span></h3>
 </div>
-<div id="open-trades" class="text-slate-500 text-center py-12"><p class="text-sm">Nessuna posizione aperta</p><p class="text-xs mt-2 text-slate-600">Il bot sta analizzando i mercati in tempo reale</p></div>
+<div id="open-trades"><p class="text-slate-500 text-center py-12 text-sm">Nessuna posizione aperta</p></div>
 </div>
 <div class="card p-6">
-<div class="flex items-center justify-between mb-5"><h3 class="text-lg font-bold text-white">Ultime Operazioni</h3></div>
+<div class="flex items-center justify-between mb-5"><h3 class="text-lg font-bold text-white" style="font-family:'Outfit',sans-serif">Ultime Operazioni</h3></div>
 <div id="closed-trades"><p class="text-slate-500 text-center py-8 text-sm">Nessuna operazione registrata</p></div>
 </div>
 </div>
 
-<!-- API Keys Tab -->
-<div id="tab-apikeys" class="hidden">
-<div class="max-w-2xl mx-auto card p-8">
+<!-- API Keys -->
+<div id="tab-apikeys" class="hidden tab-content">
+<div class="max-w-2xl mx-auto vault rounded-2xl p-8">
 <div class="flex items-center gap-4 mb-6">
-<div class="w-14 h-14 rounded-xl bg-indigo-500/10 flex items-center justify-center text-3xl">🔑</div>
-<div><h3 class="text-xl font-bold text-white">Collega il tuo Exchange</h3><p class="text-slate-400 text-sm mt-1">Inserisci le tue API key per attivare il bot di trading automatico</p></div>
+<div class="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center text-2xl relative">
+<span>🔑</span>
+<span class="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-cyan-400" style="box-shadow:0 0 8px #06b6d4;animation:pulseGreen 2s infinite"></span>
+</div>
+<div><h3 class="text-xl font-bold text-white" style="font-family:'Outfit',sans-serif">Collega il tuo Exchange</h3><p class="text-slate-400 text-sm mt-1">Inserisci le tue API key per attivare il bot di trading automatico</p></div>
 </div>
 <div id="api-status" class="mb-6"></div>
 <div class="space-y-4">
-<div><label class="text-sm text-slate-400 mb-1.5 block font-medium">API Key</label><input id="api-key-input" class="input" placeholder="es. 0pQ0fgvociwCnKJAB1"></div>
-<div><label class="text-sm text-slate-400 mb-1.5 block font-medium">API Secret</label><input id="api-secret-input" class="input" placeholder="••••••••••••••••" type="password"></div>
+<div><label class="text-sm text-slate-400 mb-1.5 block font-medium">API Key</label><input id="api-key-input" class="input" placeholder="es. 0pQ0fgvociwCnKJAB1" style="font-family:'JetBrains Mono',monospace;font-size:13px"></div>
+<div><label class="text-sm text-slate-400 mb-1.5 block font-medium">API Secret</label><input id="api-secret-input" class="input" placeholder="••••••••••••••••" type="password" style="font-family:'JetBrains Mono',monospace;font-size:13px"></div>
 <button onclick="saveKeys()" class="btn w-full mt-2">Collega API</button>
 </div>
-<div class="mt-6 p-4 rounded-xl bg-slate-900/50 border border-white/5">
-<p class="text-xs text-slate-500">🔒 Crittografate end-to-end · Mai condivise con terze parti · Permessi minimi richiesti</p>
+<div class="mt-6 p-4 rounded-xl bg-slate-900/50 border border-cyan-500/10">
+<p class="text-xs text-slate-500 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-400" style="box-shadow:0 0 6px #06b6d4"></span>Crittografate end-to-end &middot; Mai condivise &middot; Permessi minimi</p>
 </div>
 </div>
 </div>
 
-<!-- Trades Tab -->
-<div id="tab-trades" class="hidden">
+<!-- Trades History -->
+<div id="tab-trades" class="hidden tab-content">
 <div class="card p-6">
-<h3 class="text-lg font-bold text-white mb-5">Storico Completo</h3>
+<h3 class="text-lg font-bold text-white mb-5" style="font-family:'Outfit',sans-serif">Storico Completo</h3>
 <div id="all-trades"><p class="text-slate-500 text-center py-8 text-sm">Nessuna operazione ancora</p></div>
 </div>
 </div>
 
-<!-- Fees Tab -->
-<div id="tab-fees" class="hidden">
+<!-- Fees -->
+<div id="tab-fees" class="hidden tab-content">
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-<div class="card p-5"><p class="text-slate-400 text-xs uppercase tracking-widest font-medium">Commissione</p><p class="text-3xl font-bold text-white mt-2">15%</p><p class="text-slate-500 text-sm mt-1">Solo su profitti realizzati</p></div>
-<div class="card p-5"><p class="text-slate-400 text-xs uppercase tracking-widest font-medium">Totale Maturare</p><p class="text-3xl font-bold text-indigo-400 mt-2" id="fees-total">$0.00</p></div>
-<div class="card p-5"><p class="text-slate-400 text-xs uppercase tracking-widest font-medium">Stato</p><p class="mt-2"><span class="badge badge-green">Piattaforma Attiva</span></p></div>
+<div class="card p-5"><p class="text-slate-400 text-xs uppercase tracking-widest font-medium">Commissione</p><p class="text-3xl font-bold text-white mt-2" style="font-family:'JetBrains Mono',monospace">15%</p><p class="text-slate-500 text-xs mt-1">Solo su profitti realizzati</p></div>
+<div class="card p-5"><p class="text-slate-400 text-xs uppercase tracking-widest font-medium">Totale Maturare</p><p class="text-3xl font-bold mt-2" style="font-family:'JetBrains Mono',monospace;color:#818cf8" id="fees-total">$0.00</p></div>
+<div class="card p-5"><p class="text-slate-400 text-xs uppercase tracking-widest font-medium">Stato</p><p class="mt-2"><span class="badge badge-cyan"><span class="pulse green mr-1.5"></span>Piattaforma Attiva</span></p></div>
 </div>
-<div class="card p-6">
-<p class="text-slate-400 text-sm leading-relaxed">Il nostro sistema calcola automaticamente una commissione del <strong class="text-white">15%</strong> esclusivamente sui profitti generati dalle operazioni andate a buon fine. <strong class="text-white">Zero commissioni</strong> sulle operazioni in perdita. Le fee vengono accumulate nel tuo saldo commissioni e sono visibili in tempo reale.</p>
-</div>
+<div class="card p-6"><p class="text-slate-400 text-sm leading-relaxed">Il nostro sistema calcola automaticamente una commissione del <strong class="text-white">15%</strong> esclusivamente sui profitti generati. <strong class="text-white">Zero commissioni</strong> sulle operazioni in perdita. Le fee accumulate sono visibili in tempo reale.</p></div>
 </div>
 
 </div>
@@ -197,8 +248,8 @@ tr:hover td{background:rgba(99,102,241,0.03)}
 const API='/api';let token=localStorage.getItem('token');
 function toast(m,t='success'){const e=document.getElementById('toast');e.className='toast toast-'+t;e.textContent=m;e.classList.remove('hidden');setTimeout(()=>e.classList.add('hidden'),3500)}
 function api(p,d){return fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:d?JSON.stringify(d):void 0}).then(r=>r.json())}
-function showView(v){document.querySelectorAll('[id^=view-]').forEach(e=>e.classList.add('hidden'));const el=document.getElementById('view-'+v);if(el)el.classList.remove('hidden')}
-function switchTab(t,el){document.querySelectorAll('[id^=tab-]').forEach(e=>e.classList.add('hidden'));document.getElementById('tab-'+t).classList.remove('hidden');document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));if(el)el.classList.add('active')}
+function showView(v){document.querySelectorAll('[id^=view-]').forEach(e=>e.classList.add('hidden'));const el=document.getElementById('view-'+v);if(el){el.classList.remove('hidden');el.style.animation='none';void el.offsetHeight;el.style.animation='fadeUp .45s cubic-bezier(.4,0,.2,1)'}}
+function switchTab(t,el){document.querySelectorAll('[id^=tab-]').forEach(e=>e.classList.add('hidden'));const target=document.getElementById('tab-'+t);if(target){target.classList.remove('hidden');target.style.animation='none';void target.offsetHeight;target.style.animation='fadeUp .35s cubic-bezier(.4,0,.2,1)'}document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));if(el)el.classList.add('active')}
 async function login(){const r=await api('/login',{email:document.getElementById('login-email').value,password:document.getElementById('login-pass').value});if(r.token){token=r.token;localStorage.setItem('token',r.token);loadDash()}else toast(r.error||'Errore','error')}
 async function register(){const r=await api('/register',{email:document.getElementById('reg-email').value,password:document.getElementById('reg-pass').value,username:document.getElementById('reg-user').value});if(r.token){token=r.token;localStorage.setItem('token',r.token);loadDash()}else toast(r.error||'Errore','error')}
 function logout(){token=null;localStorage.removeItem('token');document.getElementById('nav-user').classList.add('hidden');document.getElementById('nav-auth').classList.remove('hidden');showView('login')}
@@ -212,9 +263,9 @@ document.getElementById('d-balance').innerText='$'+r.balance.toFixed(2);
 const pnl=r.totalPnl||0;document.getElementById('d-pnl').innerHTML=(pnl>=0?'+':'')+'$'+pnl.toFixed(2);document.getElementById('d-pnl').className='text-2xl font-bold mt-1.5 '+(pnl>=0?'text-emerald-400':'text-red-400');
 document.getElementById('d-fees').innerText='$'+(r.totalFees||0).toFixed(2);document.getElementById('fee-badge').innerHTML='Fee '+r.feePct+'%';document.getElementById('fees-total').innerText='$'+(r.totalFees||0).toFixed(2);
 const connected=r.apiConnected;
-document.getElementById('api-status').innerHTML=connected?'<div class="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/10 text-emerald-400 text-sm flex items-center gap-2">✅ API collegate — Trading automatico in esecuzione</div>':'<div class="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 text-amber-400 text-sm flex items-center gap-2">⚠️ API non collegate — Inserisci le tue chiavi per attivare il bot</div>';
-if(!r.openTrades||r.openTrades.length===0){document.getElementById('open-count').textContent='0';document.getElementById('open-trades').innerHTML='<p class="text-slate-500 text-center py-12 text-sm">Nessuna posizione attiva</p>'}else{document.getElementById('open-count').textContent=r.openTrades.length;document.getElementById('open-trades').innerHTML='<table><tr><th>Asset</th><th>Direzione</th><th>Entry</th><th>Q.tà</th><th>Stato</th></tr>'+r.openTrades.map(t=>'<tr><td class="font-semibold text-white">'+t.symbol.replace('USDT','')+'</td><td><span class="badge '+(t.side==='Buy'?'badge-green':'badge-red')+'">'+(t.side==='Buy'?'▲ LONG':'▼ SHORT')+'</span></td><td class="mono">$'+t.entry.toFixed(2)+'</td><td class="text-slate-400">'+t.qty+'</td><td><span class="badge badge-green">● Attiva</span></td></tr>').join('')+'</table>'}
-if(!r.closedTrades||r.closedTrades.length===0)document.getElementById('closed-trades').innerHTML='<p class="text-slate-500 text-center py-8 text-sm">Ancora nessuna operazione</p>';else document.getElementById('closed-trades').innerHTML='<table><tr><th>Asset</th><th>Tipo</th><th>Entry</th><th>Exit</th><th>PnL</th><th>Fee</th></tr>'+r.closedTrades.map(t=>'<tr><td class="font-semibold text-white">'+t.symbol.replace('USDT','')+'</td><td><span class="badge '+(t.side==='Buy'?'badge-green':'badge-red')+'">'+(t.side==='Buy'?'L':'S')+'</span></td><td class="mono text-slate-300">$'+(t.entry||0).toFixed(2)+'</td><td class="mono text-slate-300">$'+(t.exit_price||0).toFixed(2)+'</td><td class="mono font-semibold '+(t.pnl>=0?'text-emerald-400':'text-red-400')+'">'+(t.pnl>=0?'+':'')+'$'+(t.pnl||0).toFixed(2)+'</td><td class="text-slate-500">$'+(t.fee||0).toFixed(2)+'</td></tr>').join('')+'</table>';document.getElementById('all-trades').innerHTML=document.getElementById('closed-trades').innerHTML;
+document.getElementById('api-status').innerHTML=connected?'<div class="p-4 rounded-xl bg-emerald-500/5 border border-emerald-500/10 flex items-center gap-2"><span class="pulse green"></span><span class="text-emerald-400 text-sm">API collegate — Trading automatico in esecuzione</span></div>':'<div class="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 flex items-center gap-2"><span class="pulse amber"></span><span class="text-amber-400 text-sm">API non collegate — Inserisci le tue chiavi per attivare il bot</span></div>';
+if(!r.openTrades||r.openTrades.length===0){document.getElementById('open-count').textContent='0';document.getElementById('open-trades').innerHTML='<p class="text-slate-500 text-center py-12 text-sm">Nessuna posizione attiva</p>'}else{document.getElementById('open-count').textContent=r.openTrades.length;document.getElementById('open-trades').innerHTML=r.openTrades.map(t=>'<div class="table-row"><div class="flex items-center gap-3"><span class="font-semibold text-white" style="font-family:'JetBrains Mono',monospace">'+t.symbol.replace('USDT','')+'</span><span class="badge '+(t.side==='Buy'?'badge-green':'badge-red')+'">'+(t.side==='Buy'?'LONG':'SHORT')+'</span></div><div class="flex items-center gap-6"><span class="text-slate-400 text-sm" style="font-family:'JetBrains Mono',monospace">$'+t.entry.toFixed(2)+'</span><span class="text-slate-500 text-sm">'+t.qty+'</span><span class="badge badge-cyan"><span class="pulse green mr-1.5" style="width:6px;height:6px"></span>Attiva</span></div></div>').join('')}
+if(!r.closedTrades||r.closedTrades.length===0)document.getElementById('closed-trades').innerHTML='<p class="text-slate-500 text-center py-8 text-sm">Ancora nessuna operazione</p>';else document.getElementById('closed-trades').innerHTML=r.closedTrades.map(t=>'<div class="table-row"><div class="flex items-center gap-3"><span class="font-semibold text-white" style="font-family:'JetBrains Mono',monospace">'+t.symbol.replace('USDT','')+'</span><span class="badge '+(t.side==='Buy'?'badge-green':'badge-red')+'">'+(t.side==='Buy'?'L':'S')+'</span></div><div class="flex items-center gap-4"><span class="text-slate-400 text-sm" style="font-family:'JetBrains Mono',monospace">$'+(t.entry||0).toFixed(2)+'</span><span class="text-slate-500 text-sm">&rarr;</span><span class="text-slate-400 text-sm" style="font-family:'JetBrains Mono',monospace">$'+(t.exit_price||0).toFixed(2)+'</span><span class="'+(t.pnl>=0?'text-emerald-400':'text-red-400')+'" style="font-family:'JetBrains Mono',monospace;font-weight:600">'+(t.pnl>=0?'+':'')+'$'+(t.pnl||0).toFixed(2)+'</span><span class="text-slate-500 text-sm">Fee: $'+(t.fee||0).toFixed(2)+'</span></div></div>').join('');document.getElementById('all-trades').innerHTML=document.getElementById('closed-trades').innerHTML;
 }catch(e){}}
 if(token)loadDash();
 </script>
