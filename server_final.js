@@ -252,6 +252,14 @@ async function botLoop() {
   }
 }
 
+
+// ─── SETTINGS ────────────────────────────────────
+app.post('/api/settings', auth, (req, res) => {
+  const { username } = req.body;
+  db.prepare('UPDATE users SET username = ? WHERE id = ?').run(username, req.user.id);
+  res.json({ success: true });
+});
+
 // ─── AVVIO ──────────────────────────────────
 app.use(express.static('public'));
 const PORT = process.env.PORT || 3000;
